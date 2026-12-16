@@ -16,6 +16,7 @@
 #define STUB_IPV6 0
 #endif
 #define LWIP_IPV6 STUB_IPV6
+#define LWIP_IPV4 1
 
 struct ip4_addr_t { uint32_t addr; };
 typedef ip4_addr_t esp_ip4_addr_t;
