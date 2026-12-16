@@ -168,11 +168,14 @@ bool GatewayWatchdog::resolve_target_(ip_addr_t *out, uint32_t *ifindex) {
   // on every VLAN and re-targets if the lease or the router changes.
   if (netif == nullptr)
     return false;
+#if LWIP_IPV4
+  // network: enable_ipv4: false (ESPHome 2026.12+) compiles IPv4 out of lwIP.
   esp_netif_ip_info_t info;
   if (esp_netif_get_ip_info(netif, &info) == ESP_OK && info.gw.addr != 0) {
     ip_addr_set_ip4_u32_val(*out, info.gw.addr);
     return true;
   }
+#endif
 #if LWIP_IPV6
   // No IPv4 gateway (no DHCPv4 lease, e.g. an IPv6-only network): watch an
   // IPv6 default router learned from router advertisements. Its address is
